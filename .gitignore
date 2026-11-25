@@ -1,0 +1,67 @@
+# Binaries
+/bin/
+/dist/
+*.exe
+*.dll
+*.so
+*.dylib
+/cmd/*/indexer
+/cmd/*/apiserver
+/cmd/*/reconciler
+/cmd/*/mockrpc
+chainscope
+chainscope-*
+
+# Test / coverage
+*.test
+*.out
+coverage.html
+coverage.txt
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+*.iml
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Go
+vendor/
+
+# Node / Next.js
+web/node_modules/
+web/.next/
+web/out/
+web/.turbo/
+web/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-store/
+
+# Local data / temp
+data/
+tmp/
+*.db
+*.sqlite
+*.log
+*.jsonl
+*.zst
+*.parquet
+
+# Helm / Kind local
+deployments/helm/*/charts/
+deployments/helm/*/Chart.lock
+kind-config.local.yaml
+
+# Editor / agent scratch
+.cursor/
+.claude/
