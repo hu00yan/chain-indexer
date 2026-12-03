@@ -1,0 +1,36 @@
+version: 2
+updates:
+  # Go modules: weekly patch/minor PRs, security fixes land as PRs too.
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    versioning-strategy: increase-if-necessary
+    commit-message:
+      prefix: "chore(deps)"
+
+  # Web app: keep next/react/eslint-config-next moving together.
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    versioning-strategy: increase-if-necessary
+    groups:
+      next:
+        patterns:
+          - next
+          - eslint-config-next
+          - react
+          - react-dom
+    commit-message:
+      prefix: "chore(deps)"
+
+  # Workflow actions are supply-chain surface too.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "ci(deps)"
