@@ -1,0 +1,16 @@
+service: chain-indexer
+chain_id: 8453
+backfill_blocks: 5000
+rpc_endpoints:
+  - https://mainnet.base.org
+  - https://base-rpc.publicnode.com
+  - https://1rpc.io/base
+database_url: postgres://chainscope:chainscope@localhost:5432/chainscope?sslmode=disable
+redis_url: redis://localhost:6379/0
+http_addr: ":8080"
+probe_addr: ":8081"
+log_level: info
+log_format: json
+shutdown_timeout_sec: 20
+whale_usd_threshold: "10000"
+rate_limit_rps: 100

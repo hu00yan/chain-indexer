@@ -5,12 +5,12 @@
 *.dll
 *.so
 *.dylib
-/cmd/*/indexer
-/cmd/*/apiserver
-/cmd/*/reconciler
-/cmd/*/mockrpc
-chainscope
-chainscope-*
+/indexer
+/apiserver
+/reconciler
+/mockrpc
+/chainscope
+/chainscope-*
 
 # Test / coverage
 *.test
@@ -42,6 +42,7 @@ web/.next/
 web/out/
 web/.turbo/
 web/dist/
+web/tsconfig.tsbuildinfo
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
