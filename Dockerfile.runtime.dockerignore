@@ -1,0 +1,8 @@
+.git
+.github
+docs
+web
+deployments
+scripts
+*.md
+.DS_Store

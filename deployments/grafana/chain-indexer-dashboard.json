@@ -1,0 +1,18 @@
+{
+  "title": "ChainIndexer Ops",
+  "description": "Indexer lag, reorgs, swap throughput, API traffic",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Chain Tip vs Indexed",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 0 },
+      "targets": [
+        { "expr": "chain_indexer_chain_tip_height", "legendFormat": "tip" },
+        { "expr": "chain_indexer_indexed_height", "legendFormat": "indexed" }
+      ]
+    }
+  ]
+}

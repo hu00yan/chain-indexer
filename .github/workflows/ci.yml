@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [main, feat/*]
+  pull_request:
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Vet & Test (mock/fake)
+        run: |
+          go vet ./cmd/... ./internal/...
+          go test -count=1 ./cmd/... ./internal/...

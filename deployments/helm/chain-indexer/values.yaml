@@ -1,0 +1,99 @@
+global:
+  chainId: 8453
+  imagePullPolicy: IfNotPresent
+
+images:
+  app: chain-indexer:dev
+  web: chain-indexer-web:dev
+  timescaledb: timescale/timescaledb:2.17.2-pg16
+  redis: redis:7.4-alpine
+  prometheus: prom/prometheus:v2.55.1
+  grafana: grafana/grafana:11.3.1
+
+rpcEndpoints:
+  - https://mainnet.base.org
+  - https://base.meowrpc.com
+  - https://base-rpc.publicnode.com
+  - https://1rpc.io/base
+
+backfillBlocks: 100000
+
+timescaledb:
+  enabled: true
+  persistence:
+    size: 10Gi
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 2Gi
+  auth:
+    user: chainscope
+    password: chainscope
+    database: chainscope
+
+redis:
+  enabled: true
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 256Mi
+
+indexer:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+apiserver:
+  replicas: 1
+  servicePort: 8080
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  hpa:
+    # Requires metrics-server; leave off for OrbStack/Kind local.
+    enabled: false
+    minReplicas: 1
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 70
+  rateLimitRPS: 100
+
+web:
+  replicas: 1
+  servicePort: 3000
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
+
+reconciler:
+  schedule: "*/30 * * * *"
+  window: 500
+
+prometheus:
+  enabled: false
+grafana:
+  enabled: false
+  adminPassword: admin
+
+service:
+  type: NodePort
+  apiNodePort: 30080
+  webNodePort: 30300

@@ -1,0 +1,48 @@
+{
+  "title": "ChainIndexer",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Indexed Height",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        { "expr": "chain_indexer_indexed_height", "legendFormat": "{{chain_id}}" }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Reorgs",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        { "expr": "increase(chain_indexer_reorgs_total[1h])", "legendFormat": "{{chain_id}}" }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Swaps Indexed",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        { "expr": "rate(chain_indexer_swaps_indexed_total[5m])", "legendFormat": "{{chain_id}}" }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "HTTP Requests",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [
+        { "expr": "sum(rate(chain_indexer_http_requests_total[5m])) by (path)", "legendFormat": "{{path}}" }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "WS Connections",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 16 },
+      "targets": [
+        { "expr": "chain_indexer_ws_connections", "legendFormat": "ws" }
+      ]
+    }
+  ]
+}

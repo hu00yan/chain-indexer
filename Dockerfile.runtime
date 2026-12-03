@@ -1,0 +1,15 @@
+# syntax=docker/dockerfile:1.7
+FROM alpine:3.20 AS certs
+RUN apk add --no-cache ca-certificates && \
+  printf 'nonroot:x:10001:10001::/:/sbin/nologin\n' > /tmp/passwd && \
+  printf 'nonroot:x:10001:\n' > /tmp/group
+
+FROM scratch
+WORKDIR /app
+COPY --from=certs /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+COPY --from=certs /tmp/passwd /etc/passwd
+COPY --from=certs /tmp/group /etc/group
+COPY bin/indexer bin/apiserver bin/reconciler bin/sampler /app/
+USER 10001:10001
+EXPOSE 8080 8081
+ENTRYPOINT ["/app/indexer"]
